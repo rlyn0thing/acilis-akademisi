@@ -1,0 +1,47 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #15171a;
+  --color-card: #1f2328;
+  --color-card2: #272c33;
+  --color-line: #343a43;
+  --color-text: #e8eaed;
+  --color-muted: #9aa3ae;
+  --color-accent: #4ade80;
+  --color-accent-deep: #16a34a;
+  --color-ink: #0b1f12;
+  --color-danger: #f87171;
+  --color-warn: #fbbf24;
+  --font-sans: "Inter Variable", system-ui, sans-serif;
+  --font-display: "Space Grotesk Variable", "Inter Variable", system-ui, sans-serif;
+}
+
+body { background: var(--color-bg); color: var(--color-text); font-family: var(--font-sans); margin: 0; }
+button { cursor: pointer; }
+button:disabled { cursor: default; opacity: .4; }
+:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+
+@layer components {
+  .card { @apply rounded-xl border border-line bg-card; }
+  .btn { @apply inline-flex items-center justify-center gap-1.5 rounded-lg border border-line bg-card2 px-3 py-2 text-sm font-medium text-text transition-colors hover:not-disabled:border-accent/60; }
+  .btn-primary { @apply border-accent bg-accent text-ink font-semibold hover:not-disabled:brightness-110; }
+  .field { @apply rounded-lg border border-line bg-bg px-3 py-2 text-text; }
+  .label { @apply text-xs font-semibold tracking-wide text-muted; }
+}
+
+.fade { animation: fade .28s ease-out; }
+@keyframes fade { from { opacity: .2; transform: translateY(4px); } }
+.shake { animation: shake .3s; }
+@keyframes shake { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+kbd { font-size: .8rem; }
+.check-pulse { border-radius: 50%; box-shadow: 0 0 0 3px rgba(239,68,68,.9); animation: pulse .7s ease-out 3 both; }
+@keyframes pulse { from { transform: scale(.6); opacity: 1; } to { transform: scale(1.15); opacity: 0; } }
+.capture-burst { border-radius: 50%; border: 3px solid #fff; animation: burst .42s ease-out both; }
+@keyframes burst { from { transform: scale(.35); opacity: .95; background: rgba(255,255,255,.35); } to { transform: scale(1.5); opacity: 0; } }
+.ok-badge { animation: pop .3s cubic-bezier(.2,1.6,.4,1) both; }
+@keyframes pop { from { transform: scale(0); } }
+[data-anim="low"] .fade, [data-anim="low"] .shake, [data-anim="low"] .check-pulse, [data-anim="low"] .capture-burst { animation: none; }
+[data-anim="low"] .check-pulse, [data-anim="low"] .capture-burst { display: none; }
+[data-anim="off"] *, [data-anim="off"] *::before { animation: none !important; transition: none !important; }
+
+@media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition: none !important; } }

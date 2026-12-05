@@ -1,0 +1,71 @@
+import { m } from '../helpers';
+import type { Opening } from '../types';
+
+const d4 = m('d4', 'Merkezi alır ve e5\'i kontrol edersin.', 'Sağlam merkez.', 'd5:Klasik;Nf6:Hint savunmaları', 'f3:Zayıflatıcı ve gelişimsiz.');
+const d5 = m('d5', 'Siyah e4\'ü engeller.', 'Merkezde eşitlik.', 'c4:Vezir Gambiti;Bf4:Londra');
+const c4 = m('c4', 'Kanat piyonuyla d5\'e saldırırsın.', 'Merkez piyonunu saptırıp e4 ile üstünlük kurmak.', 'e6:Reddedilen Gambit;dxc4:Kabul Edilen Gambit;c6:Slav', 'Nc3:c piyonunu kapatır; Vezir Gambiti fikri kaybolur.');
+
+export const queens: Opening = {
+  id: 'queens', name: 'Vezir Gambiti', eco: 'D06–D69', side: 'w',
+  tagline: 'Merkez için kanattan vurmanın klasiği',
+  goal: 'c4 ile d5\'i baskı altına alıp merkezde üstünlük kurmak. Gambit görünüşte piyon verir ama piyon genellikle geri alınır.',
+  ideas: ['c4 ile d5\'e baskı', 'Nc3 ve Bg5 ile d5 savunucularını hedeflemek', 'cxd5 sonrası azınlık atağı', 'e4 merkez kırışı'],
+  pros: ['Beyaza güvenli ve kalıcı inisiyatif verir', 'Stratejik temaları net öğretir'],
+  cons: ['Siyahın birçok sağlam savunması vardır', 'Taş koordinasyonu hataları uzun sürer'],
+  mistakes: ['c4 piyonunu aceleyle geri almaya çalışmak', 'c1 filini e3\'ten sonra içeride bırakmak', 'c hattını ihmal etmek'],
+  plans: ['Azınlık atağı: Rb1, b4–b5', 'Merkez planı: Bd3, f3, e4', 'c hattında kale baskısı'],
+  keyMoves: [{ san: '2. c4', text: 'Gambit hamlesi.' }, { san: '4. Bg5', text: 'f6 atını açmazlayıp d5\'e dolaylı baskı.' }, { san: 'a4 (Slav)', text: '...b5 ile piyonun tutulmasını engeller.' }],
+  lines: [
+    { id: 'qgd', name: 'Reddedilen Gambit (Tartakower)', level: 2, summary: 'Siyah d5\'i e6 ile destekler.', plies: [
+      d4, d5, c4,
+      m('e6', 'd5\'i piyonla destekler.', 'Sağlam bir kale gibi merkez.', 'Nc3:d5\'e baskı;Nf3:Gelişim'),
+      m('Nc3', 'd5\'e bir saldırgan daha eklersin.', 'e4 hazırlığı.', 'Nf6:Savunur;c6:Yarı Slav'),
+      m('Nf6', 'd5\'i savunur ve gelişir.', 'e4\'ü engellemek.', 'Bg5:Açmaz;cxd5:Değişim'),
+      m('Bg5', 'f6 atını açmaza alırsın.', 'd5 savunmasını zayıflatmak.', 'Be7:Açmazı çözer;Nbd7:Tuzaklı savunma', 'e3:c1 filin içeride kalır; önce onu çıkar.'),
+      m('Be7', 'Açmaz kırılır.', 'Rok hazırlığı.', 'e3:Fil zincirin dışında'),
+      m('e3', 'd4 ve c4\'ü destekler, f1 filini açarsın.', 'Sağlam yapı.', 'O-O:Rok;h6:Fili sorgular'),
+      m('O-O', 'Siyah rok atar.', 'Şah güvenliği.', 'Nf3:Gelişim;Rc1:c hattı'),
+      m('Nf3', 'Atı geliştirirsin.', 'e5 kontrolü.', 'h6:Fili sorgular;Nbd7:Gelişim'),
+      m('h6', 'Fil karar vermeye zorlanır.', 'g7 şahına hava deliği.', 'Bh4:Açmazı koru;Bxf6:Değişim'),
+      m('Bh4', 'Fili köşegende tutarsın.', 'Baskıyı sürdürmek.', 'b6:Tartakower;Ne4:Lasker', 'Bf4:Açmaz kaybolur.'),
+      m('b6', 'c8 filine b7 yolu açılır.', 'Siyahın sorunlu filini çözmek.', 'cxd5:Köşegeni kapat;Bd3:Gelişim'),
+      m('cxd5', 'Merkezi netleştirirsin.', 'b7 filinin önüne d5 piyonu bırakmak.', 'Nxd5:Sadeleştirir;exd5:Alternatif'),
+      m('Nxd5', 'At ile geri alarak değişim ister.', 'Pozisyonu rahatlatmak.', 'Bxe7:Fil değişimi'),
+      m('Bxe7', 'Fili değiştirirsin.', 'd5 atının yerini netleştirmek.', 'Qxe7:Doğal'),
+      m('Qxe7', 'Vezir geri alır.', 'Gelişim.', 'Nxd5:At değişimi'),
+      m('Nxd5', 'Atları değiştirirsin.', 'd5 piyonunu hedef yapmak.', 'exd5:Köşegen kapanır'),
+      m('exd5', 'Siyah piyonla alır.', 'e hattını açmak.', 'Rc1:c hattına baskı;Bd3:Gelişim'),
+    ] },
+    { id: 'qga', name: 'Kabul Edilen Gambit', level: 1, summary: 'Siyah piyonu alır; sen merkezle geri alırsın.', plies: [
+      d4, d5, c4,
+      m('dxc4', 'Siyah piyonu alır.', 'Merkezden vazgeçip hızlı gelişmek.', 'Nf3:...e5\'i engelle;e3:Piyonu hedefle;e4:Merkez'),
+      m('Nf3', 'Önce ...e5 karşı vuruşunu engellersin.', 'Piyonu sakince geri almak.', 'Nf6:Gelişim;a6:...b5 hazırlığı', 'Qa4+:Vezir erken çıkar ve tempo kaybeder.'),
+      m('Nf6', 'Siyah gelişir.', 'e4\'ü engellemek.', 'e3:Fil ile c4\'e saldır'),
+      m('e3', 'f1 filinin c4\'ü almasını sağlarsın.', 'Piyonu geri kazanmak.', 'e6:Sağlam;b5:Piyonu tutmaz, a4 kırar'),
+      m('e6', 'Siyah yapısını kurar.', '...c5 hazırlığı.', 'Bxc4:Piyonu al'),
+      m('Bxc4', 'Gambit piyonunu geri alırsın.', 'Aktif fil ile gelişim.', 'c5:Merkeze vuruş'),
+      m('c5', 'd4\'e saldırır.', 'Merkezi dengelemek.', 'O-O:Rok'),
+      m('O-O', 'Şahını güvene alırsın.', 'Merkez açılmaya hazır.', 'a6:...b5 hazırlığı;cxd4:İzole piyon'),
+      m('a6', '...b5 ile alan kazanmayı hazırlar.', 'Fili kovalamak.', 'Qe2:e4 hazırlığı;a4:b5\'i engelle'),
+      m('Qe2', 'Vezir gelişir, d1 kaleye kalır.', 'e4 veya Rd1 planı.', 'b5:Alan kazanır;Nc6:Gelişim'),
+      m('b5', 'Fili iter.', 'b7 filine yer açmak.', 'Bb3:En iyi kare;Bd3:Alternatif'),
+      m('Bb3', 'Fil güvenli ve aktif karede.', 'e6 üzerinden baskı ve d5 kontrolü.', 'Bb7:Gelişim', 'Bxb5+:Fil karşılığı yalnızca piyon alırsın.'),
+      m('Bb7', 'Fil uzun köşegene.', 'e4 kontrolü.', 'Rd1:Baskı;Nc3:Gelişim'),
+    ] },
+    { id: 'slav', name: 'Slav Savunmasına Karşı', level: 3, summary: 'Siyah d5\'i c6 ile destekler.', plies: [
+      d4, d5, c4,
+      m('c6', 'd5\'i c piyonuyla destekler.', 'c8 filinin yolunu açık tutmak.', 'Nf3:Gelişim;Nc3:Gelişim;cxd5:Değişim'),
+      m('Nf3', 'Esnek gelişirsin.', 'e5 kontrolü.', 'Nf6:Ana hamle'),
+      m('Nf6', 'Siyah gelişir.', 'd5 desteği.', 'Nc3:Baskı;e3:Sakin'),
+      m('Nc3', 'd5\'e baskıyı artırırsın.', 'e4 hazırlığı.', 'dxc4:Ana Slav;e6:Yarı Slav;a6:Chebanenko'),
+      m('dxc4', 'Siyah piyonu alır.', '...b5 ile tutmayı tehdit eder.', 'a4:b5\'i engelle;e3:Gambit tarzı'),
+      m('a4', '...b5 sürüşünü engellersin.', 'c4 piyonunu rahatça geri almak.', 'Bf5:Fil gelişimi;Na6:Alternatif', 'e4:...b5 ile siyah piyonu tutar; bu bir gambit olur.'),
+      m('Bf5', 'Fil zincirin dışına çıkar.', 'e4 karesini kontrol etmek.', 'e3:Piyonu geri al;Ne5:Alternatif'),
+      m('e3', 'f1 filiyle c4\'ü alacaksın.', 'Malzemeyi eşitlemek.', 'e6:Sağlam'),
+      m('e6', 'Siyah yapısını tamamlar.', 'f8 filini açmak.', 'Bxc4:Piyonu al'),
+      m('Bxc4', 'Piyonu geri alırsın.', 'Aktif gelişim.', 'Bb4:c3 atını açmazlar'),
+      m('Bb4', 'c3 atı açmaza girer.', 'e4\'ü engellemek.', 'O-O:Rok'),
+      m('O-O', 'Açmazdan çıkar ve şahı korursun.', 'Qe2 ve e4 planı.', 'O-O:Rok;Nbd7:Gelişim'),
+    ] },
+  ],
+};
