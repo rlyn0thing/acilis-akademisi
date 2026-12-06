@@ -1,38 +1,38 @@
 # Açılış Akademisi
 
-Satranç açılışları öğrenme ve antrenman sitesi. React, TypeScript, Tailwind CSS, chess.js, react-chessboard. Backend yok.
+Satranç açılışlarını öğrenme, çalışma ve analiz sitesi. React, TypeScript, Tailwind CSS, chess.js, react-chessboard ve tarayıcıda çalışan Stockfish kullanır. Backend yoktur.
 
 ## Çalıştırma
 Node 20.19+ veya 22.12+ gerekir.
 
-    npm install
-    npm run dev      # geliştirme sunucusu
-    npm run build    # tek dosyalık çıktı: dist/index.html (çift tıklayarak açılır)
-    npm test         # açılış verisi ve mantık testleri
+```bash
+npm install
+npm run dev
+npm run build
+npm test
+```
+
+## Özellikler
+- Açılış kütüphanesi ve hamle hamle öğrenme/antrenman akışı.
+- Stockfish.js 19 Lite single-threaded motoruyla analiz tahtası.
+- Lichess CC0 ECO kataloğunda A–E kodu, isim veya hamleyle arama.
+- Mobilde açılır, masaüstünde sabit kenar çubuğu ve kullanıcıya özel yerel ilerleme.
 
 ## Yapı
-    src/data/openings/*.ts  Açılış bilgileri ve ana varyantlar
-    src/data/extra.ts       Ek teorik varyantlar
-    src/lib/theory.ts       Pozisyon indeksi ve soru kartları
-    src/lib/explain.ts      Yanlış hamle açıklamaları (kural tabanlı)
-    src/lib/store.ts        Kullanıcıya özel veri, aralıklı tekrar, XP
-    src/lib/users.ts        Yerel profiller (güvenli kimlik doğrulama değildir)
-    src/lib/game.ts         Seviye, görev, rozet, ustalık, kilit kuralları
-    src/lib/prefs.ts        Temalar, tahta ve vurgu renkleri
-    src/lib/sound.ts        Web Audio ile üretilen sesler
-    src/lib/keys.ts         Klavye kısayolları
-    src/lib/router.ts       Hash yönlendirme
-    src/components/         Tahta ve ortak arayüz parçaları
-    src/pages/              Sayfalar
+- `src/data/openings/*.ts`: Açılış bilgileri ve ana varyantlar
+- `src/data/extra.ts`: Ek teorik varyantlar
+- `src/lib/theory.ts`: Pozisyon indeksi ve soru kartları
+- `src/lib/explain.ts`: Yanlış hamle açıklamaları
+- `src/lib/store.ts`: Kullanıcıya özel veri, aralıklı tekrar ve XP
+- `src/pages/Analysis.tsx`: Analiz tahtası ve Stockfish istemcisi
+- `src/pages/EcoExplorer.tsx`: ECO açılış kataloğu
 
-## Varyant ekleme
-`src/data/extra.ts` içinde `add(açılış, id, ad, zorluk, özet, kaynakVaryant, kaçYarımHamle, satırlar)` çağrısı ekleyin.
-Her satır `hamle|neden|amaç` biçimindedir. Ardından `npm test` hamlelerin yasallığını denetler.
+## Stockfish ve veri kaynakları
+- `npm install` sırasında Stockfish.js 19.0.1 Lite single-threaded JS/WASM dosyaları `public/engine/` içine indirilir. Worker ilk açılışta bu yerel dosyaları kullanır; SharedArrayBuffer gerektirmez.
+- Stockfish.js GPL-3.0 lisanslıdır; lisans/kaynak bilgisi `public/engine/NOTICE.txt` içinde oluşturulur. Kaynak: https://github.com/nmrugg/stockfish.js
+- ECO kataloğu Lichess `chess-openings` TSV A–E verilerinden tarayıcıda yüklenir ve 14 gün yerel önbelleğe alınır (CC0): https://github.com/lichess-org/chess-openings
 
 ## Bilinmesi gerekenler
-- Yanlış hamle açıklamaları satranç motoru kullanmaz: elle yazılmış notlar, teori indeksi, basit taş kaybı/mat kontrolü ve açılış prensipleri.
-- Teori hatları elle yazıldı; testler yasallığı denetler, bir açılış veri tabanıyla karşılaştırılmadı.
-- İlerleme yalnızca bu tarayıcıda saklanır. Profil sistemi parolasızdır; aynı tarayıcıyı kullanan herkes her profile girebilir.
-
-## Klavye
-← → hamle, Home/End baş/son, ↑ ↓ varyant, F tahtayı çevir, ? yardım.
+- İlerleme yalnızca bu tarayıcıda saklanır. Profil sistemi parolasızdır ve güvenli kimlik doğrulama değildir.
+- Teori hamleleri uygulama içi eğitim içindir; bir açılış veritabanına göre doğruluk garantisi sunmaz.
+- ECO verisinin ilk indirilmesi için internet bağlantısı gerekir.

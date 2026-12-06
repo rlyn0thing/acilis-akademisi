@@ -23,7 +23,7 @@ button:disabled { cursor: default; opacity: .4; }
 
 @layer components {
   .card { @apply rounded-xl border border-line bg-card; }
-  .btn { @apply inline-flex items-center justify-center gap-1.5 rounded-lg border border-line bg-card2 px-3 py-2 text-sm font-medium text-text transition-colors hover:not-disabled:border-accent/60; }
+  .btn { @apply inline-flex items-center justify-center gap-1.5 rounded-lg border border-line bg-card2 px-3 py-2 text-sm font-medium text-text transition-colors hover:not-disabled:border-accent/60 hover:not-disabled:bg-card; }
   .btn-primary { @apply border-accent bg-accent text-ink font-semibold hover:not-disabled:brightness-110; }
   .field { @apply rounded-lg border border-line bg-bg px-3 py-2 text-text; }
   .label { @apply text-xs font-semibold tracking-wide text-muted; }
